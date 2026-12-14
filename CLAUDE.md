@@ -238,6 +238,9 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `DATA-04` Select only the columns that the code uses. Do not select all columns (for example, `select *`). A column that the code does not use still costs time, memory, and network.
 - `DATA-05` Filter, sort, and limit the rows in the data store. Do not read a whole table to keep a few rows in code.
 - `DATA-06` Read each value once for each request. Do not read the same data twice. Run reads that do not depend on each other at the same time.
+- `DATA-07` Make a filter reach the base table. A derived object (for example a view, a function, or a subquery) must not compute its full result before the filter applies. Select the rows of the filter window from the base table first. Then join the derived data to those rows.
+- `DATA-08` Give every query a time budget. Measure each query on data of production size with the query planner (for example `explain analyze`). Keep the run time under half of the time limit of the caller. A query that uses most of its limit fails at the first load spike. Do not use a retry or a higher limit as the fix.
+- `DATA-09` Time each branch of a union or of a multi-step query alone. The slowest branch sets the time of the whole query.
 
 ## Layers
 
