@@ -132,6 +132,15 @@ The size tiers, the example tables, and the delivery sections of the design docu
 9. Verification: a table with check, command, and status.
 10. Open questions.
 
+## Plan Revisions
+
+- `DESIGN-03` Put a "Changes in this revision" table at the top of the plan. Columns: item, before, now, status. Status values: new, changed, removed, approved.
+- `DESIGN-04` Do not change a part that the owner approved. Change only the parts that the owner questioned.
+- `DESIGN-05` Mark each changed line with `[CHANGED]` until the owner approves it. Remove the mark after approval.
+- `DESIGN-06` Give each decision and each work item a fixed ID (for example D1, PR1). Do not renumber. A change names the ID.
+- `DESIGN-07` Show a removed item in one "Removed" line with the reason. Do not delete it without a trace.
+- `DESIGN-08` Tell the owner in the chat which IDs changed. Do not ask the owner to read the whole plan again.
+
 ## Contracts and Examples
 
 - `CONTRACT-01` Before you write code, state the contract of each planned unit, in the terms of Design by Contract by Meyer: the one-sentence responsibility (`STRUCTURE-03`), the name, the type of each parameter, the return type, the preconditions that the caller must meet, the postconditions that the unit guarantees, and the invariants that the unit keeps true.
