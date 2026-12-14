@@ -305,6 +305,8 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `STATIC-05` Use an automatic formatter. Check the format in CI. Do not discuss style in review.
 - `STATIC-06` Scan the source and the history for secrets (see `SECURITY-03`). Scan the dependencies for known vulnerabilities (see `DELIVERY-04`).
 - `STATIC-07` Get user approval before you add a static analysis tool (see `ASSUMPTIONS-05` and `ASSUMPTIONS-08`).
+- `STATIC-08` Run a duplicate-code check in CI. Fail the build when a block of more than about 30 lines repeats. Get user approval before you add the tool (see `STATIC-07`).
+  - A generic unit must keep the type checks (see `CONVENTIONS-07`). If a type checker cannot check a generic version, keep one thin typed unit for each entity that calls the shared part.
 
 ## User Interface
 
