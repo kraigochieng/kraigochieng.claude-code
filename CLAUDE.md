@@ -211,6 +211,14 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `STRUCTURE-09` Merge code that three places repeat. Leave code that two places repeat until a third place needs it.
 - `STRUCTURE-10` Do not nest loops. Do not nest `if` statements. Use an early return or a guard clause, a combined condition, or a separate function with its own name. Prefer an operation over a whole collection (for example, `map`, `filter`, or a set-based query) to a loop.
 - `STRUCTURE-11` When you design a feature that has states, write the states and transitions first (`STATE-02`, `STATE-03`). Then write the decision as one pure function over the states, and test each row of the decision table (`STATE-04`).
+- `STRUCTURE-12` Define each closed set of values once, in one module (for example the kinds of a source, or the states of an order). Derive every type, list, label, and lookup table from that module. Do not write the same list of values in another file.
+- `STRUCTURE-13` Select by value with a lookup table that has one entry for each value of the set. Do not use a chain of `if` statements. The compiler then fails when a value is added and one place is missed.
+- `STRUCTURE-14` When another system also holds the set (a database constraint, a view, a workflow), name that system in a comment in the module. Check it by hand when a value changes.
+  - TypeScript: write the values as a constant tuple (`as const`), derive the type from it, and key a `Record<Value, ...>` on that type.
+- `STRUCTURE-15` Two units are the same unit when their text is equal after you replace their names and literals with placeholders (for example the table, the columns, and the messages). Write that unit once. Pass the names and literals as a descriptor. Do not write one copy for each entity.
+- `STRUCTURE-16` When the same interaction (a menu, a form field, a confirmation) appears in three places, build one component and pass the differences as properties. Fix a defect in that one component.
+- `STRUCTURE-17` Before you write a helper, search the code for one that does the same work. Two helpers with the same meaning are a defect. Give the shared helper one name, and put it in the unit that owns that responsibility (`STRUCTURE-04`).
+- `STRUCTURE-18` Do not create a file by copying another file and renaming its names. A copy shows that a shared unit is missing. Extract the shared part first, in its own commit (`REFACTOR-07`). Then add the new case.
 
 ## Pure Functions
 
@@ -230,6 +238,9 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `DATA-04` Select only the columns that the code uses. Do not select all columns (for example, `select *`). A column that the code does not use still costs time, memory, and network.
 - `DATA-05` Filter, sort, and limit the rows in the data store. Do not read a whole table to keep a few rows in code.
 - `DATA-06` Read each value once for each request. Do not read the same data twice. Run reads that do not depend on each other at the same time.
+- `DATA-07` Make a filter reach the base table. A derived object (for example a view, a function, or a subquery) must not compute its full result before the filter applies. Select the rows of the filter window from the base table first. Then join the derived data to those rows.
+- `DATA-08` Give every query a time budget. Measure each query on data of production size with the query planner (for example `explain analyze`). Keep the run time under half of the time limit of the caller. A query that uses most of its limit fails at the first load spike. Do not use a retry or a higher limit as the fix.
+- `DATA-09` Time each branch of a union or of a multi-step query alone. The slowest branch sets the time of the whole query.
 
 ## Layers
 
@@ -294,6 +305,8 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `STATIC-05` Use an automatic formatter. Check the format in CI. Do not discuss style in review.
 - `STATIC-06` Scan the source and the history for secrets (see `SECURITY-03`). Scan the dependencies for known vulnerabilities (see `DELIVERY-04`).
 - `STATIC-07` Get user approval before you add a static analysis tool (see `ASSUMPTIONS-05` and `ASSUMPTIONS-08`).
+- `STATIC-08` Run a duplicate-code check in CI. Fail the build when a block of more than about 30 lines repeats. Get user approval before you add the tool (see `STATIC-07`).
+  - A generic unit must keep the type checks (see `CONVENTIONS-07`). If a type checker cannot check a generic version, keep one thin typed unit for each entity that calls the shared part.
 
 ## User Interface
 
