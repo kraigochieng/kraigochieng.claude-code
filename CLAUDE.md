@@ -211,6 +211,14 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `STRUCTURE-09` Merge code that three places repeat. Leave code that two places repeat until a third place needs it.
 - `STRUCTURE-10` Do not nest loops. Do not nest `if` statements. Use an early return or a guard clause, a combined condition, or a separate function with its own name. Prefer an operation over a whole collection (for example, `map`, `filter`, or a set-based query) to a loop.
 - `STRUCTURE-11` When you design a feature that has states, write the states and transitions first (`STATE-02`, `STATE-03`). Then write the decision as one pure function over the states, and test each row of the decision table (`STATE-04`).
+- `STRUCTURE-12` Define each closed set of values once, in one module (for example the kinds of a source, or the states of an order). Derive every type, list, label, and lookup table from that module. Do not write the same list of values in another file.
+- `STRUCTURE-13` Select by value with a lookup table that has one entry for each value of the set. Do not use a chain of `if` statements. The compiler then fails when a value is added and one place is missed.
+- `STRUCTURE-14` When another system also holds the set (a database constraint, a view, a workflow), name that system in a comment in the module. Check it by hand when a value changes.
+  - TypeScript: write the values as a constant tuple (`as const`), derive the type from it, and key a `Record<Value, ...>` on that type.
+- `STRUCTURE-15` Two units are the same unit when their text is equal after you replace their names and literals with placeholders (for example the table, the columns, and the messages). Write that unit once. Pass the names and literals as a descriptor. Do not write one copy for each entity.
+- `STRUCTURE-16` When the same interaction (a menu, a form field, a confirmation) appears in three places, build one component and pass the differences as properties. Fix a defect in that one component.
+- `STRUCTURE-17` Before you write a helper, search the code for one that does the same work. Two helpers with the same meaning are a defect. Give the shared helper one name, and put it in the unit that owns that responsibility (`STRUCTURE-04`).
+- `STRUCTURE-18` Do not create a file by copying another file and renaming its names. A copy shows that a shared unit is missing. Extract the shared part first, in its own commit (`REFACTOR-07`). Then add the new case.
 
 ## Pure Functions
 
