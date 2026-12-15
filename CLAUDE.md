@@ -145,6 +145,7 @@ The size tiers, the example tables, and the delivery sections of the design docu
 - `DESIGN-11` Keep the summary true. Change the summary in the same step as each decision. A summary that does not agree with the detail is a defect.
 - `DESIGN-12` Draw diagrams as Mermaid code when the plan lives on a platform that shows it (for example GitHub). Put the text of each label in quotes. If you cannot see the rendered diagram, tell the owner that you did not check it (`REPORTING-04`).
 - `DESIGN-13` Name each thing with the words that the owner uses. Define a new word in one sentence the first time. Do not use a technical word when a plain word exists (for example, say "source" and not "lane").
+- `DESIGN-14` When a plan changes the database, show the database as an entity-relationship diagram (ERD). Draw one for the existing tables that the plan affects, and one for the new tables with the existing tables that they connect to. A table is affected when the plan adds or changes a column, an index or a key, or moves or replaces it. Do not draw a table that the plan only reads. List the tables that it only reads in a note. Draw it as Mermaid `erDiagram` code (`DESIGN-12`). Show the keys and the main columns. Draw a link with no foreign key as a dashed line. Do not draw a view as a table: list it in a note. Take the tables and the keys of today from the live schema (the catalog), and not from memory. Explain how to read the diagram in two sentences, and add one example with real rows.
 
 ## Contracts and Examples
 
