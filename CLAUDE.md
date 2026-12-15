@@ -134,12 +134,17 @@ The size tiers, the example tables, and the delivery sections of the design docu
 
 ## Plan Revisions
 
-- `DESIGN-03` Put a "Changes in this revision" table at the top of the plan. Columns: item, before, now, status. Status values: new, changed, removed, approved.
+- `DESIGN-03` Keep the history of changes at the bottom of the plan, inside a fold (`DESIGN-10`). Write one line for each revision. Do not keep old revision tables.
 - `DESIGN-04` Do not change a part that the owner approved. Change only the parts that the owner questioned.
-- `DESIGN-05` Mark each changed line with `[CHANGED]` until the owner approves it. Remove the mark after approval.
+- `DESIGN-05` Show the status of each decision and each work item (new, open, approved, removed) in the one-page summary (`DESIGN-09`). Do not mark single lines in the text, because the marks make the plan hard to read.
 - `DESIGN-06` Give each decision and each work item a fixed ID (for example D1, PR1). Do not renumber. A change names the ID.
-- `DESIGN-07` Show a removed item in one "Removed" line with the reason. Do not delete it without a trace.
+- `DESIGN-07` Show a removed item in the history with the reason. Do not delete it without a trace.
 - `DESIGN-08` Tell the owner in the chat which IDs changed. Do not ask the owner to read the whole plan again.
+- `DESIGN-09` Start each plan of the tier Medium or Large with a one-page summary. The summary has these parts, in this order: the goal in two sentences, where we are (the current step and what is done), the decisions of the owner (one line each, with the IDs), one diagram of the target, the steps (a table with a status for each), and the open questions. Keep it to about 300 words, not counting the diagram and the table.
+- `DESIGN-10` Fold the detail. Put each section of the detail in a fold (for example the HTML tag `<details>`) with the section title in the summary line. Keep the one-page summary, the header table, and the open questions unfolded.
+- `DESIGN-11` Keep the summary true. Change the summary in the same step as each decision. A summary that does not agree with the detail is a defect.
+- `DESIGN-12` Draw diagrams as Mermaid code when the plan lives on a platform that shows it (for example GitHub). Put the text of each label in quotes. If you cannot see the rendered diagram, tell the owner that you did not check it (`REPORTING-04`).
+- `DESIGN-13` Name each thing with the words that the owner uses. Define a new word in one sentence the first time. Do not use a technical word when a plain word exists (for example, say "source" and not "lane").
 
 ## Contracts and Examples
 
