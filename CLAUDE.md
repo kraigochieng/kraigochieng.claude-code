@@ -158,6 +158,21 @@ The size tiers, the example tables, and the delivery sections of the design docu
 
 - `DECISION-01` Write one decision record for each decision that is hard to reverse and for each decision of the user (`ASSUMPTIONS-07`). Use the Architecture Decision Record format of Nygard. A record has five parts: title, status, context, decision, and consequences. The status is proposed, accepted, deprecated, or superseded. A superseded record names the record that replaces it.
 
+# Interview Pattern
+
+Use this pattern when the owner wants to clarify a design or a plan. The purpose is that the owner understands each part. The end state is a plan in which every open question has a recorded answer, and the owner can say why.
+
+- `INTERVIEW-01` Ask one question at a time. Wait for the answer before the next question.
+- `INTERVIEW-02` Write each question in full sentences. Give two to four options. Mark the recommended option and give the reason. Put the question itself in its own last paragraph.
+- `INTERVIEW-03` Give each question an ID that does not change (for example Q12). The plan lists the open questions and the answered questions.
+- `INTERVIEW-04` Record the answer in the plan before the next question. Read the plan back to check the record. Tell the owner which IDs changed (`DESIGN-08`).
+- `INTERVIEW-05` When the owner asks for more explanation, explain with one concrete example from real data or real code. Then ask the question again in simpler words. Do not argue for an option.
+- `INTERVIEW-06` Check each fact against the data or the code before you ask or recommend. State what you did not check (`REPORTING-04`).
+- `INTERVIEW-07` When a check contradicts an earlier statement or recommendation, say so at once. Correct the plan. Then continue.
+- `INTERVIEW-08` The owner decides. Record the reason of the owner in the words of the owner. Do not decide for the owner. Do not start the build until the owner asks for it.
+- `INTERVIEW-09` Ask the questions that block other answers first. When the owner raises a new question, add it to the list and ask it next.
+- `INTERVIEW-10` At the end, give a summary: the decisions, what is still not verified, and the next step.
+
 # Modeling Pattern
 
 ## State Machines
